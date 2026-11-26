@@ -85,9 +85,6 @@ class Vector2
   [[nodiscard]] T lengthInv() const { return T{1} / length(); }
   [[nodiscard]] constexpr bool isUnit() const { return IsOne(lengthSqr()); }
 
-  constexpr void set(T vx, T vy) { _val[0] = vx; _val[1] = vy; }
-  constexpr void set(const T* v) { set(v[0], v[1]); }
-
   constexpr void normalize() { (*this) *= lengthInv(); }
 };
 
@@ -159,11 +156,6 @@ class Vector3
   [[nodiscard]] T lengthInv() const { return T{1} / length(); }
   [[nodiscard]] constexpr bool isUnit() const { return IsOne(lengthSqr()); }
 
-  constexpr void set(T vx, T vy, T vz) {
-    _val[0] = vx; _val[1] = vy; _val[2] = vz; }
-  constexpr void set(const T* v) { set(v[0], v[1], v[2]); }
-  constexpr void set(const Vector2<T>& v, T vz) { set(v[0], v[1], vz); }
-
   constexpr void normalize() { (*this) *= lengthInv(); }
 };
 
@@ -234,11 +226,6 @@ class Vector4
   [[nodiscard]] static constexpr size_type size() { return 4; }
   [[nodiscard]] constexpr T* data() { return _val; }
   [[nodiscard]] constexpr const T* data() const { return _val; }
-
-  constexpr void set(T vx, T vy, T vz, T vw) {
-    _val[0] = vx; _val[1] = vy; _val[2] = vz; _val[3] = vw; }
-  constexpr void set(const T* v) { set(v[0], v[1], v[2], v[3]); }
-  constexpr void set(const Vector3<T>& v, T vw) { set(v[0], v[1], v[2], vw); }
 };
 
 
